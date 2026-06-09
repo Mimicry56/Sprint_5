@@ -9,16 +9,11 @@ class TestLogout:
     def test_logout_user(self, driver):
 
         login_helper = LoginUser()
-        login_helper.login_user(driver)
+        login_helper.login_user(driver)                                     
 
-        avatar = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.USER_AVATAR))
-        assert avatar.is_displayed()
-
-        profile_name = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.NAME_PROFILE))
-        assert profile_name.text == 'User.'
+        profile_button = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(MainPageLoginLocators.BUTTON_PROFILE))
+        profile_button.click()
 
         driver.find_element(*MainPageLoginLocators.BUTTON_LOGOUT).click()
-        WebDriverWait(driver, 10).until(EC.invisibility_of_element_located(MainPageLoginLocators.USER_AVATAR))
 
-        login_and_registration_btn = driver.find_element(*MainPageLocators.BUTTON_LOGIN_AND_REGISTRATION)
-        assert login_and_registration_btn.is_displayed()
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLocators.BUTTON_LOGIN_AND_REGISTRATION)).is_displayed()

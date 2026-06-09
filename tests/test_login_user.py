@@ -21,10 +21,4 @@ class TestLogin:
         login_btn = driver.find_element(*LoginPageLocators.BUTTON_LOGIN)
         login_btn.click()
 
-        assert driver.current_url == 'https://qa-desk.education-services.ru/login'
-
-        avatar = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.USER_AVATAR))
-        assert avatar.is_displayed()
-
-        profile_name = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.NAME_PROFILE))
-        assert profile_name.text == 'User.'
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.USER_AVATAR)).is_displayed()

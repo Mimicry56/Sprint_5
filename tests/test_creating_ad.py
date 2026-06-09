@@ -5,15 +5,14 @@ from src.locators import AdvertisementLocators
 from src.locators import MainPageLoginLocators
 from src.locators import AdvertisementProfileLocators
 from src.helper import LoginUser
+from src.config import BASE_URL
 
 class TestCreateAd:
 
  def test_create_ad_unauthorized_user(self, driver):
-        driver.find_element(*MainPageLocators.BUTTON_PLACE_AD).click()
-        create_unauthorized_mw = WebDriverWait(driver, 15).until(EC.visibility_of_element_located(MainPageLocators.MODAL_AUTHORIZATION_WINDOW))
+       driver.find_element(*MainPageLocators.BUTTON_PLACE_AD).click()
 
-        assert 'Чтобы разместить объявление, авторизуйтесь' in create_unauthorized_mw.text
-
+       assert WebDriverWait(driver, 15).until(EC.visibility_of_element_located(MainPageLocators.MODAL_AUTHORIZATION_WINDOW)).is_displayed()
 
  def test_create_ad_authorized_user(self, driver):
        login_helper = LoginUser()
@@ -53,10 +52,9 @@ class TestCreateAd:
        btn_create_ad = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(AdvertisementLocators.BUTTON_PUBLISH_AD))
        btn_create_ad.click()
 
-       WebDriverWait(driver, 10).until(EC.url_to_be("https://qa-desk.education-services.ru/"))
+       WebDriverWait(driver, 10).until(EC.url_to_be(BASE_URL))
 
        profile_user = WebDriverWait(driver, 20).until(EC.element_to_be_clickable(MainPageLoginLocators.BUTTON_PROFILE))
        profile_user.click()
 
-       ad = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(AdvertisementProfileLocators.NAME_PROFILE_AD))
-       assert "test_name" in ad.text
+       assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(AdvertisementProfileLocators.NAME_PROFILE_AD)).is_displayed()

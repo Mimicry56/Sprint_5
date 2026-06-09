@@ -37,5 +37,4 @@ class AdvertisementLocators:
     BUTTON_PUBLISH_AD = By.XPATH, ".//button[text()='Опубликовать']"
 
 class AdvertisementProfileLocators:
-    CITY_PROFILE_AD = By.XPATH, "//h2[contains(text(),'test_name')]"
     NAME_PROFILE_AD = By.XPATH, "//h2[contains(text(),'test_name')]"

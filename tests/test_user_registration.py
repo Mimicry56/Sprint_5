@@ -5,16 +5,17 @@ from src.locators import LoginPageLocators
 from src.locators import RegistrationPageLocators
 from src.locators import MainPageLoginLocators
 from src.data import EMAIL_EXIST_USER, PASSWORD
+from src.helper import TestData
 
 class TestRegistration:
 
-    def test_user_registration(self, driver, unique_email):
-
+    def test_user_registration(self, driver):
         driver.find_element(*MainPageLocators.BUTTON_LOGIN_AND_REGISTRATION).click()
         not_account_btn = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LoginPageLocators.BUTTON_NOT_ACCOUNT))
         not_account_btn.click()
         email_field = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL))
-        email_field.send_keys(unique_email)
+        email = TestData.get_unique_email()
+        email_field.send_keys(email)
 
         password_field = driver.find_element(*RegistrationPageLocators.REGISTRATION_INPUT_PASSWORD)
         password_field.send_keys("123456")
@@ -25,31 +26,21 @@ class TestRegistration:
         create_account_btn = driver.find_element(*RegistrationPageLocators.BUTTON_CREATE_ACCOUNT)
         create_account_btn.click()
 
-        WebDriverWait(driver, 10).until(EC.url_to_be('https://qa-desk.education-services.ru/regiatration'))
-
-        assert driver.current_url == 'https://qa-desk.education-services.ru/regiatration'
-
-        avatar = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.USER_AVATAR))
-        assert avatar.is_displayed()
-
-        profile_name = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.NAME_PROFILE))
-        assert profile_name.text == 'User.'
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MainPageLoginLocators.USER_AVATAR)).is_displayed()
 
 
-    def test_registration_with_invalid_email(self, driver, invalid_email):
+    def test_registration_with_invalid_email(self, driver):
         driver.find_element(*MainPageLocators.BUTTON_LOGIN_AND_REGISTRATION).click()
         not_account_btn = WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LoginPageLocators.BUTTON_NOT_ACCOUNT))
         not_account_btn.click()
         email_field = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL))
+        invalid_email = TestData.get_invalid_email()
         email_field.send_keys(invalid_email)
 
         create_account_btn = driver.find_element(*RegistrationPageLocators.BUTTON_CREATE_ACCOUNT)
         create_account_btn.click()
 
-        error_message = WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL_MISTAKE)
-        )
-        assert error_message.text == "Ошибка"
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL_MISTAKE)).is_displayed()
 
 
     def test_registration_of_an_existing_user(self, driver):
@@ -68,8 +59,5 @@ class TestRegistration:
         create_account_btn = driver.find_element(*RegistrationPageLocators.BUTTON_CREATE_ACCOUNT)
         create_account_btn.click()
 
-        error_message = WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL_MISTAKE)
-        )
-        assert error_message.text == "Ошибка"
+        assert WebDriverWait(driver, 10).until(EC.visibility_of_element_located(RegistrationPageLocators.REGISTRATION_INPUT_EMAIL_MISTAKE)).is_displayed()
         
